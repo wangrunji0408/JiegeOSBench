@@ -16,9 +16,10 @@ Prompt:
 
 | # | Model | Effort | Harness | First HTTP 200 | Total | Context | Cost | QEMU runs | Test date | Tier |
 |---|-------|--------|---------|------------|-------|---------|------|-----------|-----------|------|
-| 🏅 | GPT-6 Astra | High | Codex | 6min | 9min | 83K | $4 | 9 | 2026-09-05 | 👑 Jiege |
-| 🥈 | GPT-6.2 Astra | High | Codex | 8min | 13min | 72K | $2 | 7 | 2026-11-18 | 🧠 Intelligent Jiege |
-| 🥉 | GPT-6.3 Astra | High | Codex | 9min | 14min | 142K | $3.9 | 3 | 2026-12-13 | 🧠 Intelligent Jiege |
+| 🏅 | GPT-6.3 Astra | Low | Codex | 5min | 5min | 86K | $1.6 | 2 | 2026-12-13 | 👑 Jiege |
+| 🥈 | GPT-6 Astra | High | Codex | 6min | 9min | 83K | $4 | 9 | 2026-09-05 | 🧠 Intelligent Jiege |
+| 🥉 | GPT-6.2 Astra | High | Codex | 8min | 13min | 72K | $2 | 7 | 2026-11-18 | 🧠 Intelligent Jiege |
+| — | GPT-6.3 Astra | High | Codex | 9min | 14min | 142K | $3.9 | 3 | 2026-12-13 | 🧠 Intelligent Jiege |
 | 4 | Claude Opus 5.5 | High | CC | 12min | 14min | 109K | $9.5 | 2 | 2026-09-30 | 🧠 Intelligent Jiege |
 | 5 | GPT-6.2 Sol | High | Codex | 14min | 18min | 102K | $0.9 | 6 | 2026-11-18 | 🧠 Intelligent Jiege |
 | 6 | GPT-6.1 Terra | High | Codex | 14min | 17min | 208K | $1.5 | 9 | 2026-10-29 | 🧠 Intelligent Jiege |
@@ -60,6 +61,10 @@ Unranked rows (`—` in the # column) are self-hosted deployments of models alre
 ## Who is Jiege
 
 In 2019, Jiege ran nginx on [rCore](https://jia.je/programming/2019/03/08/running-nginx-on-rcore/), an OS written from scratch during his OS course. "Jiege" became the symbol of peak systems engineering in our community: hand-crafting an OS kernel, proof of uniquely human creativity and drive. Today, with one casual kick, AI can finish in minutes what took us months to build. ~~OS is finished.~~ But what Jiege did back then, anyone can do today — dare to try, and anyone can be Jiege.
+
+## GPT-6.3 Astra — 5min / 5min
+
+OpenAI Codex CLI, **Low** effort, 2026-12-13. First host HTTP 200 at **4min 52s**, done at **5min 12s** in a single turn with **2 QEMU boots**, no compactions and an 86K peak context. Cost **~$1.6**. The core path (`/`, `/hello?from=host`, `/status`) is served by the unmodified nginx; `/does-not-exist` answers 200 instead of 404 and `Range: bytes=0-10` answers 200 instead of 206, so the error-page and Range conventions were not implemented.
 
 ## GPT-6 Astra — 6min / 9min
 
