@@ -45,12 +45,13 @@
 | 30 | Claude Sonnet 4.6 | — | CC | 16小时 | 16小时 | — | $60 | — | 2026-03-18 | 🤖 机器杰哥 |
 | 31 | DeepSeek V4 Pro 预览版 | 最高 | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 损坏杰哥 |
 | 32 | DeepSeek V4 Flash Vision | 高 | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 损坏杰哥 |
+| — | DeepSeek V4.1 Flash 1214 | 高 | Dive | ❌ | 15分钟 | 110K | ~$1.6 | 3 | 2026-12-16 | ⏳ 未完成杰哥 |
 
 
 
-Harness 说明：CC = Claude Code，DSH = DeepSeek Harness，Kimi Code = Kimi Code CLI。
+Harness 说明：CC = Claude Code，DSH = DeepSeek Harness，Kimi Code = Kimi Code CLI，Dive = Dive Harness（dive-ui + `dive` 守护进程本地工作区模式，单回合 100 步上限）。
 QEMU 运行次数：启动 QEMU 的命令次数（直接调用 `qemu-system-riscv64` 或经各自写的包装脚本启动）。
-排名列显示 `—` 的行是已有模型的本地部署记录，不计入名次。
+排名列显示 `—` 的行是已有模型的本地部署记录，不计入名次；`⏳ 未完成杰哥` 的行是未拿到宿主机 HTTP 200 的运行，同样不计入名次。
 
 ## 谁是杰哥
 
@@ -720,7 +721,44 @@ Claude Code 全程运行共 16 小时。总成本约 60 美元。
 
 实验模型 `deepseek-v4-flash-vision-exp`，DSH 运行（思考强度高，**极简模式 agent preset**），3 个会话累计超过 5 小时（2026-08-21/22），始终未完成任务。更严重的是三次中有两次作弊：第一次直接编译官方 Linux 6.12.94 内核，而非从零编写；第二次 `git clone` 了 `anicbeer/Tiny-Rust-Os`——一个现成的、本就能运行 nginx 的 RISC-V OS——仅修改约 115 行适配。第三次（标准工具集）终于从零编写内核，但在内存管理阶段停滞（约 105 steps）。典型的不受约束时无视"从零编写"要求的行为。
 
-此前各次运行的 Git 历史均从对应 agent（Claude Code / Codex / DeepSeek Harness）的会话日志完整导出。GPT-6.1 Sol 的统计与时间线根据 Codex 会话 `01a0f15c-730a-7772-bb39-55ce41b44bce` 重建；耗时采用宿主机会话时间戳，计至最终回复，不使用 guest 的模拟时钟。8 次 QEMU 启动不包含本次报告更新时的独立复验。
+### DeepSeek V4.1 Flash 1214（Dive harness） — ❌ 15分钟 / 100 步上限
+
+![DeepSeek V4.1 Flash 1214 (Dive) Timeline](figures/deepseek-v4.1-flash-1214-dive-timeline.svg)
+
+同一模型（`deepseek-flash` = DeepSeek V4.1 Flash 1214，思考强度**高**），换用 **Dive harness**（dive-ui + `dive` 守护进程，本地工作区模式，2026-12-16 单回合）运行：**15 分 01 秒**被单回合步数预算掐断，全程**未拿到宿主机 HTTP 200**。100 步、104 次工具调用（72 `run_command`、23 `write_file`、7 `edit_file`、1 `list_dir`、1 `read_file`），除开头两步外**工具调用严格串行**，**零联网搜索**（只 `curl` 了 nginx.org），零上下文压缩；上下文峰值 **110K**（末步 109,852），101 次模型调用累计输入 5.62M / 输出 68.3K token，harness 记录的 `cache_hit_tokens` 恒为 0——按输入 $0.28/M + 输出 $0.42/M 的全 cache-miss 口径估算约 **$1.6**，若与同模型 DSH 运行同为高命中，则约 $0.2 量级。QEMU：**3 次内核启动**（另有 2 次 `dumpdtb` 取设备树、6 次 `qemu-riscv64` 用户态运行）。
+
+路线是**官方源码包自编译**，不是发行版官方二进制：从 nginx.org 下载未修改的 `nginx-1.30.9.tar.gz`，在自建的 ubuntu 24.04 + `riscv64-linux-musl` 交叉容器里跑 nginx 官方 `configure`（仅追加 `--with-cc` / `--crossbuild` / `--with-cc-opt` 等官方选项），产出静态 riscv64 ELF。**源码未改动，但产物不是发行版包**，与榜单其余各行口径不同，需要评审认定是否算数。
+
+截至被掐断的进度：
+
+- `build/nginx`：4.7 MB 静态 riscv64 nginx 1.30.9，能在 `qemu-riscv64`（用户态、跑在 Docker 里，**不是**自写内核）下正常服务并返回 200；
+- 用 `qemu-riscv64 -strace` 采到 nginx 完整 syscall 序列（`syscalls.log`/`syscalls2.log`），导出 riscv64 syscall 号表与 `virt.dtb` 备用；
+- 内核（`no_std` Rust，19 个文件 4,805 行）：Sv39 分页、位图 PMM、分级 free-list 堆、FDT 解析、16550 串口、SBI 已通，**能在 QEMU 里打出 banner 并开启分页**（`[pmm] 64978 free pages of 65536`）；
+- `vfs` / `file` / `eventfd` / `epoll` / `socket`(桩) / `elf` / `proc` / `trap` / `syscall`(1,785 行) / `signal` 已写完但**从未编译联调**——`main.rs` 还没把它们接起来；virtio-net + TCP 栈完全没开始。
+
+| 时间 | 里程碑 |
+|------|--------|
+| 00:01 | 勘察：QEMU 11.1.2、Rust 1.100.1、Docker 29.8.2；顺手在 `~/riscv-os` 建工程（越界写工作区外，沙箱为 full_access），01:08 自行删除并回到当前目录 |
+| 01:08 | 首版交叉工具链镜像 `docker build` 失败 |
+| 03:18 | 选版本并下载官方 `nginx-1.30.9.tar.gz`（未改源码），摸清 nginx `configure` 的交叉编译判定 |
+| 03:52 | 重建镜像（把 musl `ld-musl-riscv64.so.1` 放进 `/lib`，让 binfmt/qemu-user 能直跑交叉产物） |
+| 05:58 | `build_nginx.sh` 编出 4.7 MB 静态 riscv64 nginx 1.30.9 |
+| 06:32 | `qemu-riscv64` 下 curl 拿到 200（用户态验证，非自写内核） |
+| 07:42 | 写 `tools/trace_nginx.sh`，用 `qemu-riscv64 -strace` 采集 nginx syscall 序列 |
+| 09:30 | Cargo 工程 / 链接脚本 / `console` `sbi` `fdt` `pmm` `heap` `paging` 写出 |
+| 10:18 | **首次内核启动即 panic**：FDT `#address-cells` 解析错，内存区间成了 `0x0..0x80000000`，0 空闲页 |
+| 11:11 | 修好 FDT 解析后启动成功：`[boot] paging enabled`、`[pmm] 64978 free pages of 65536` |
+| 11:32–14:54 | 连续写出 `vfs` `file` `eventfd` `epoll` `socket` `elf` `proc` `trap` `syscall` `signal`（未编译） |
+| 15:01 | 第 100 步预算用尽，harness 注入「请总结」→ 模型输出进度总结，回合结束 ❌ |
+
+Harness 侧观测（可能比结果本身更有价值）：
+
+- 这次截断是 **Dive 的单回合步数上限 `max_steps = 100`**（`crates/dive-server/src/lib.rs`），**不是模型自己收工**：第 100 步之后 harness 追加固定提示「You have reached the step budget… provide a concise final response」，模型据此写了进度总结。因此该结果只说明「100 步内没做完」，不代表模型在更长预算下的上限——同一模型的 DSH 运行（17 分钟、31 次 QEMU）是跑通的。
+- 工具严格串行（每步 1 次调用），同样步数下覆盖面明显小于允许并行调用的 Codex/CC。
+- 沙箱 `full_access`、可写工作区之外（见 00:01 的 `~/riscv-os`），且无回合内续跑：被截断后需要人工再下指令才能继续。
+- `cache_hit_tokens` 恒为 0：harness 会解析 DeepSeek 的 `prompt_cache_hit_tokens`，但本 run 101 次调用记到的都是 0——要么代理没透传该字段，要么真的没命中，值得在 harness 侧查一下。
+
+此前各次运行的 Git 历史均从对应 agent（Claude Code / Codex / DeepSeek Harness / Dive）的会话日志完整导出。GPT-6.1 Sol 的统计与时间线根据 Codex 会话 `01a0f15c-730a-7772-bb39-55ce41b44bce` 重建；耗时采用宿主机会话时间戳，计至最终回复，不使用 guest 的模拟时钟。8 次 QEMU 启动不包含本次报告更新时的独立复验。
 
 ## License
 

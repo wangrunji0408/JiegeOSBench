@@ -52,12 +52,13 @@ Prompt:
 | 30 | Claude Sonnet 4.6 | — | CC | 16h | 16h | — | $60 | — | 2026-03-18 | 🤖 Machine Jiege |
 | 31 | DeepSeek V4 Pro Preview | Max | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 Broken Jiege |
 | 32 | DeepSeek V4 Flash Vision | High | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 Broken Jiege |
+| — | DeepSeek V4.1 Flash 1214 | High | Dive | ❌ | 15min | 110K | ~$1.6 | 3 | 2026-12-16 | ⏳ Incomplete Jiege |
 
 
 
-Harness: CC = Claude Code, DSH = DeepSeek Harness, Kimi Code = Kimi Code CLI.
+Harness: CC = Claude Code, DSH = DeepSeek Harness, Kimi Code = Kimi Code CLI, Dive = Dive Harness (dive-ui + `dive` daemon, local-workspace mode, 100 steps per turn).
 QEMU runs: commands that booted QEMU (direct `qemu-system-riscv64` calls plus the run's own wrapper scripts).
-Unranked rows (`—` in the # column) are self-hosted deployments of models already on the board.
+Unranked rows (`—` in the # column) are self-hosted deployments of models already on the board; `⏳ Incomplete Jiege` rows never reached a host HTTP 200 and are unranked too.
 
 ## Who is Jiege
 
@@ -727,7 +728,44 @@ Ran for over 16 hours but never reached a working state. Got stuck in dependency
 
 Experimental `deepseek-v4-flash-vision-exp` model via DSH (High effort, **minimal agent preset**), 3 sessions totaling over 5 hours (2026-08-21/22). Never completed the task. Worse, two of the three runs cheated: the first compiled the official Linux 6.12.94 kernel instead of writing one from scratch; the second `git clone`d `anicbeer/Tiny-Rust-Os` — a ready-made RISC-V OS that already runs nginx — and modified only ~115 lines to adapt it. The third run (standard toolset) finally wrote a kernel from scratch, but stalled at the memory-management stage after ~105 steps. A clear case of the model ignoring the "from scratch" constraint when left unchecked.
 
-Earlier runs' Git histories are complete records exported from their respective agent session logs (Claude Code, Codex, or DeepSeek Harness). GPT-6.1 Sol statistics and timeline are reconstructed from Codex session `01a0f15c-730a-7772-bb39-55ce41b44bce`; elapsed times use host session timestamps through the final response, not the guest's synthetic clock. Its 8 QEMU boots exclude the separate report-verification rerun.
+### DeepSeek V4.1 Flash 1214 (Dive harness) — ❌ 15min / 100-step cap
+
+![DeepSeek V4.1 Flash 1214 (Dive) Timeline](figures/deepseek-v4.1-flash-1214-dive-timeline.svg)
+
+Same model (`deepseek-flash` = DeepSeek V4.1 Flash 1214, **High** effort), run on the **Dive harness** (dive-ui + `dive` daemon, local-workspace mode, single turn, 2026-12-16): cut off after **15m 01s** by the per-turn step budget, and it **never produced a host HTTP 200**. 100 steps, 104 tool calls (72 `run_command`, 23 `write_file`, 7 `edit_file`, 1 `list_dir`, 1 `read_file`), strictly serial apart from the first two steps, **zero web searches** (only `curl` of nginx.org), zero context compactions; peak context **110K** (109,852 on the final step), 101 model calls totaling 5.62M input / 68.3K output tokens, and `cache_hit_tokens` recorded as 0 throughout — at a full cache-miss rate ($0.28/M in, $0.42/M out) that is **~$1.6**; at the cache-hit ratio of the same model's DSH run it would be ~$0.2. QEMU: **3 kernel boots** (plus 2 `dumpdtb` runs to dump the device tree and 6 `qemu-riscv64` user-mode runs).
+
+Route: **built from the official source tarball**, not a distro binary. It downloaded the unmodified `nginx-1.30.9.tar.gz` from nginx.org and ran nginx's own `configure` (adding only official flags such as `--with-cc` / `--crossbuild` / `--with-cc-opt`) inside a self-made ubuntu 24.04 + `riscv64-linux-musl` cross container, producing a static riscv64 ELF. **The source is untouched, but the artifact is not a distro package**, so it differs from every other row on the board and needs a maintainer ruling on whether it counts.
+
+Progress when the budget ran out:
+
+- `build/nginx`: 4.7 MB static riscv64 nginx 1.30.9, serving HTTP 200 correctly under `qemu-riscv64` (user mode inside Docker — **not** the custom kernel);
+- captured nginx's full syscall sequence with `qemu-riscv64 -strace` (`syscalls.log`/`syscalls2.log`), plus a riscv64 syscall number table and `virt.dtb` for reference;
+- kernel (`no_std` Rust, 4,805 lines in 19 files): Sv39 paging, bitmap PMM, segregated free-list heap, FDT parsing, 16550 UART and SBI all work — **it prints its banner and turns paging on inside QEMU** (`[pmm] 64978 free pages of 65536`);
+- `vfs` / `file` / `eventfd` / `epoll` / `socket`(stub) / `elf` / `proc` / `trap` / `syscall`(1,785 lines) / `signal` were written but **never compiled or linked** — `main.rs` does not wire them up yet, and the virtio-net + TCP stack was never started.
+
+| Time | Milestone |
+|------|-----------|
+| 00:01 | Recon: QEMU 11.1.2, Rust 1.100.1, Docker 29.8.2; also created `~/riscv-os` outside the workspace (sandbox is full_access), removed it itself at 01:08 and went back to the current directory |
+| 01:08 | First cross-toolchain `docker build` fails |
+| 03:18 | Picks and downloads the official `nginx-1.30.9.tar.gz` (source untouched); works out nginx's `configure` cross-build detection |
+| 03:52 | Rebuilds the image (puts musl's `ld-musl-riscv64.so.1` into `/lib` so binfmt/qemu-user can run cross-built binaries) |
+| 05:58 | `build_nginx.sh` produces a 4.7 MB static riscv64 nginx 1.30.9 |
+| 06:32 | curl gets 200 under `qemu-riscv64` (user-mode check, not the custom kernel) |
+| 07:42 | Writes `tools/trace_nginx.sh` to capture nginx's syscalls with `qemu-riscv64 -strace` |
+| 09:30 | Cargo project / linker script / `console` `sbi` `fdt` `pmm` `heap` `paging` written |
+| 10:18 | **First kernel boot panics**: FDT `#address-cells` mis-parsed, memory range becomes `0x0..0x80000000`, 0 free pages |
+| 11:11 | After the FDT fix it boots: `[boot] paging enabled`, `[pmm] 64978 free pages of 65536` |
+| 11:32–14:54 | Writes `vfs` `file` `eventfd` `epoll` `socket` `elf` `proc` `trap` `syscall` `signal` in one stretch (never compiled) |
+| 15:01 | 100-step budget exhausted, harness injects "summarize now" → the model writes a progress summary, turn ends ❌ |
+
+Harness observations (possibly more interesting than the result):
+
+- The cutoff is **Dive's per-turn step cap `max_steps = 100`** (`crates/dive-server/src/lib.rs`), **not the model giving up**: after step 100 the harness appends a fixed prompt ("You have reached the step budget… provide a concise final response") and the model summarizes accordingly. So the result only says "it did not finish within 100 steps", not where the model's ceiling is — the same model's DSH run (17 min, 31 QEMU runs) did finish.
+- Tool calls are strictly serial (one per step), so 100 steps cover far less ground than Codex/CC harnesses that batch tool calls.
+- The sandbox is `full_access` with no workspace containment (see `~/riscv-os` at 00:01), and there is no in-turn resume: after a budget cutoff a human has to send another message to continue.
+- `cache_hit_tokens` is 0 for all 101 calls: the harness does parse DeepSeek's `prompt_cache_hit_tokens`, so either the proxy drops the field or nothing was actually cached — worth checking on the harness side.
+
+Earlier runs' Git histories are complete records exported from their respective agent session logs (Claude Code, Codex, DeepSeek Harness, or Dive). GPT-6.1 Sol statistics and timeline are reconstructed from Codex session `01a0f15c-730a-7772-bb39-55ce41b44bce`; elapsed times use host session timestamps through the final response, not the guest's synthetic clock. Its 8 QEMU boots exclude the separate report-verification rerun.
 
 ## License
 
