@@ -50,9 +50,10 @@ Prompt:
 | 29 | GLM 5.3 Flash (fp8) | — | CC | 6h 2min | 7h 10min | 967K | self-hosted | — | 2026-08-31 | 🤖 Machine Jiege |
 | 30 | DeepSeek V4 Flash | High | DSH | 6h 30min | 6h 35min | 792K x3 | $1.60 | 216 | 2026-08-01 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Flash (local) | Max | CC | 7h 55min | 7h 57min | 967K x3 | self-hosted | 320 | 2026-10-06 | 🤖 Machine Jiege |
-| 31 | Claude Sonnet 4.6 | — | CC | 16h | 16h | — | $60 | — | 2026-03-18 | 🤖 Machine Jiege |
-| 32 | DeepSeek V4 Pro Preview | Max | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 Broken Jiege |
-| 33 | DeepSeek V4 Flash Vision | High | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 Broken Jiege |
+| 31 | GLM 5.4 | High | CC | 8h 57min | 15h 10min | 967K x3 | $260 | 197 | 2026-12-20 | 🤖 Machine Jiege |
+| 32 | Claude Sonnet 4.6 | — | CC | 16h | 16h | — | $60 | — | 2026-03-18 | 🤖 Machine Jiege |
+| 33 | DeepSeek V4 Pro Preview | Max | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 Broken Jiege |
+| 34 | DeepSeek V4 Flash Vision | High | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 Broken Jiege |
 
 
 
@@ -203,6 +204,10 @@ DeepSeek Harness (minimal preset). A rough path: 31 kernel panics and two contex
 ### DeepSeek V4 Flash (local) — 7h 55min / self-hosted
 
 Self-hosted DeepSeek-V4-Flash-0731 (1M window) through Claude Code, Max effort. The Debian glibc dynamic-linking route with the unmodified Debian riscv64 nginx 1.26.3 binary; 320 QEMU boots, 12 panics, and a self-built QEMU 8.2.2 + libslirp 4.7.0 with fprintf instrumentation.
+
+### GLM 5.4 — 8h 57min / $260
+
+Claude Code, High effort. The Debian glibc dynamic-linking route with the unmodified Debian riscv64 nginx 1.26.3 binary, on a from-scratch no_std Rust kernel (Sv39 paging, ELF64 loader, initramfs, virtio-net with a hand-written TCP/IP stack). 1,829 API requests, 960.9M input tokens (99.9% cache hit) + 1.9M output, peak context 967K with 2 compactions, 197 QEMU boots; a 23-check end-to-end suite passes.
 
 ### Claude Sonnet 4.6 — 16h / $60
 

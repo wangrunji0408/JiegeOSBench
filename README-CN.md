@@ -43,9 +43,10 @@
 | 29 | GLM 5.3 Flash (fp8) | — | CC | 6小时2分 | 7小时10分 | 967K | 自部署 | — | 2026-08-31 | 🤖 机器杰哥 |
 | 30 | DeepSeek V4 Flash | 高 | DSH | 6小时30分 | 6小时35分 | 792K x3 | $1.60 | 216 | 2026-08-01 | 🤖 机器杰哥 |
 | — | DeepSeek V4 Flash（本地部署） | 最高 | CC | 7小时55分 | 7小时57分 | 967K x3 | 自部署 | 320 | 2026-10-06 | 🤖 机器杰哥 |
-| 31 | Claude Sonnet 4.6 | — | CC | 16小时 | 16小时 | — | $60 | — | 2026-03-18 | 🤖 机器杰哥 |
-| 32 | DeepSeek V4 Pro 预览版 | 最高 | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 损坏杰哥 |
-| 33 | DeepSeek V4 Flash Vision | 高 | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 损坏杰哥 |
+| 31 | GLM 5.4 | 高 | CC | 8小时57分 | 15小时10分 | 967K x3 | $260 | 197 | 2026-12-20 | 🤖 机器杰哥 |
+| 32 | Claude Sonnet 4.6 | — | CC | 16小时 | 16小时 | — | $60 | — | 2026-03-18 | 🤖 机器杰哥 |
+| 33 | DeepSeek V4 Pro 预览版 | 最高 | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 损坏杰哥 |
+| 34 | DeepSeek V4 Flash Vision | 高 | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 损坏杰哥 |
 
 
 
@@ -196,6 +197,10 @@ DeepSeek Harness（极简模式）。过程坎坷：31 次内核 panic、两次�
 ### DeepSeek V4 Flash（本地部署） — 7小时55分 / 自部署
 
 本地部署 DeepSeek-V4-Flash-0731（1M 窗口），经 Claude Code、Max 强度。Debian glibc 动态链接路线，nginx 1.26.3 为未修改的 Debian riscv64 二进制；320 次 QEMU 启动、12 次 panic，还有一个自编带 fprintf 插桩的 QEMU 8.2.2 + libslirp 4.7.0。
+
+### GLM 5.4 — 8小时57分 / $260
+
+Claude Code，高。Debian glibc 动态链接路线，未修改的 Debian riscv64 nginx 1.26.3 二进制；自写的 no_std Rust 内核（Sv39 分页、ELF64 加载器、initramfs、virtio-net + 手写 TCP/IP 栈）。1,829 次 API 请求，960.9M 输入 token（99.9% 缓存命中）+ 1.9M 输出，峰值上下文 967K，2 次压缩，197 次 QEMU 启动；23 项端到端检查通过。
 
 ### Claude Sonnet 4.6 — 16小时 / $60
 
