@@ -40,21 +40,23 @@ Prompt:
 | 21 | Gemini 4 Carbon | High | Pi | 1h 7min | 1h 12min | 347K | $7.4 | 13 | 2026-11-21 | 🧠 Intelligent Jiege |
 | 22 | MiniMax M4 | High | Pi | 1h 12min | 2h 42min | 694K | $11.77 | 159 | 2026-12-20 | 🧠 Intelligent Jiege |
 | 23 | Kimi K3.1 Pro | Max | Kimi Code | 1h 14min | 1h 48min | 323K | $10.7 | 33 | 2026-10-24 | 🧠 Intelligent Jiege |
-| 24 | DeepSeek V4 Pro | High | DSH | 1h 46min | 1h 48min | 503K | $0.86 | 113 | 2026-08-12 | 🧠 Intelligent Jiege |
-| 25 | Kimi K3 | High | CC | 1h 48min | 2h 19min | 270K | $11 | 39 | 2026-07-18 | 🧠 Intelligent Jiege |
-| 26 | Claude Sonnet 5 | xHigh | CC | 2h 31min | 2h 49min | 804K | $64 | 65 | 2026-07-18 | 🤖 Machine Jiege |
-| 27 | GPT 5.6 Luna | xHigh | Codex | 2h 35min | 2h 45min | 243K x4 | $2.3 | 112 | 2026-08-08 | 🤖 Machine Jiege |
-| 28 | Claude Opus 4.6 | — | CC | 2h 46min | 2h 46min | — | — | — | 2026-03-24 | 🤖 Machine Jiege |
+| 24 | Claude Haiku 5.5 | High | CC | 1h 16min | 1h 54min | 762K | $2.30 | 130 | 2026-12-20 | 🧠 Intelligent Jiege |
+| 25 | DeepSeek V4 Pro | High | DSH | 1h 46min | 1h 48min | 503K | $0.86 | 113 | 2026-08-12 | 🧠 Intelligent Jiege |
+| 26 | Kimi K3 | High | CC | 1h 48min | 2h 19min | 270K | $11 | 39 | 2026-07-18 | 🧠 Intelligent Jiege |
+| 27 | Claude Sonnet 5.5 | High | CC | 2h 19min | 3h 5min | 940K x2 | $10.27 | 132 | 2026-12-20 | 🤖 Machine Jiege |
+| 28 | Claude Sonnet 5 | xHigh | CC | 2h 31min | 2h 49min | 804K | $64 | 65 | 2026-07-18 | 🤖 Machine Jiege |
+| 29 | GPT 5.6 Luna | xHigh | Codex | 2h 35min | 2h 45min | 243K x4 | $2.3 | 112 | 2026-08-08 | 🤖 Machine Jiege |
+| 30 | Claude Opus 4.6 | — | CC | 2h 46min | 2h 46min | — | — | — | 2026-03-24 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Pro (local) | High | CC | 3h 16min | 3h 25min | 488K x2 | self-hosted | 61 | 2026-10-09 | 🤖 Machine Jiege |
-| 29 | GLM 5.3 | High | CC | 3h 50min | 3h 52min | 593K | $34 | 206 | 2026-08-20 | 🤖 Machine Jiege |
+| 31 | GLM 5.3 | High | CC | 3h 50min | 3h 52min | 593K | $34 | 206 | 2026-08-20 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Flash (local) | High | CC | 4h 42min | 4h 44min | 967K x2 | self-hosted | 195 | 2026-10-09 | 🤖 Machine Jiege |
-| 30 | GLM 5.3 Flash (fp8) | — | CC | 6h 2min | 7h 10min | 967K | self-hosted | — | 2026-08-31 | 🤖 Machine Jiege |
-| 31 | DeepSeek V4 Flash | High | DSH | 6h 30min | 6h 35min | 792K x3 | $1.60 | 216 | 2026-08-01 | 🤖 Machine Jiege |
+| 32 | GLM 5.3 Flash (fp8) | — | CC | 6h 2min | 7h 10min | 967K | self-hosted | — | 2026-08-31 | 🤖 Machine Jiege |
+| 33 | DeepSeek V4 Flash | High | DSH | 6h 30min | 6h 35min | 792K x3 | $1.60 | 216 | 2026-08-01 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Flash (local) | Max | CC | 7h 55min | 7h 57min | 967K x3 | self-hosted | 320 | 2026-10-06 | 🤖 Machine Jiege |
-| 32 | GLM 5.4 | High | CC | 8h 57min | 15h 10min | 967K x3 | $260 | 197 | 2026-12-20 | 🤖 Machine Jiege |
-| 33 | Claude Sonnet 4.6 | — | CC | 16h | 16h | — | $60 | — | 2026-03-18 | 🤖 Machine Jiege |
-| 34 | DeepSeek V4 Pro Preview | Max | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 Broken Jiege |
-| 35 | DeepSeek V4 Flash Vision | High | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 Broken Jiege |
+| 34 | GLM 5.4 | High | CC | 8h 57min | 15h 10min | 967K x3 | $260 | 197 | 2026-12-20 | 🤖 Machine Jiege |
+| 35 | Claude Sonnet 4.6 | — | CC | 16h | 16h | — | $60 | — | 2026-03-18 | 🤖 Machine Jiege |
+| 36 | DeepSeek V4 Pro Preview | Max | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 Broken Jiege |
+| 37 | DeepSeek V4 Flash Vision | High | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 Broken Jiege |
 
 
 
@@ -166,6 +168,10 @@ MiniMax M4 on pi, High effort. A from-scratch single-hart Rust kernel (Sv39 pagi
 
 Kimi Code CLI with thinking (model-default max effort). Three subagents work in parallel — official Alpine nginx rootfs, CPIO ramfs, virtio-net driver — while the main agent writes the kernel; 35.9M tokens (35.0M cache reads), peak context 323K; re-verified the served page twice after the first success.
 
+### Claude Haiku 5.5 — 1h 16min / $2.30
+
+Claude Code, High effort. Alpine riscv64 nginx 1.30.9 with musl dynamic linking on a from-scratch no_std Rust kernel (Sv39 paging, ELF loader, in-memory FS, epoll, virtio-net with a hand-written TCP/IP stack). 216 API requests, 91.3M input tokens (98.7% cache hit) + 0.8M output, peak context 762K, no compactions, 130 QEMU boots; static page, 404, large-file hash, Range, HEAD, keep-alive, pipelining, SIGHUP reload and worker respawn all pass (threads, execve and SCM_RIGHTS are not implemented).
+
 ### DeepSeek V4 Pro — 1h 46min / $0.86
 
 DeepSeek Harness (minimal preset), 373 model steps; the static musl nginx binary was built by a parallel subagent (11.7M tokens). 97.9M tokens total (99.9% cache hit), peak context 503K, zero panics, zero compactions.
@@ -173,6 +179,10 @@ DeepSeek Harness (minimal preset), 373 model steps; the static musl nginx binary
 ### Kimi K3 — 1h 48min / $11
 
 Claude Code, High effort. 151 API requests, 26.3M tokens including cache, peak context 270K.
+
+### Claude Sonnet 5.5 — 2h 19min / $10.27
+
+Claude Code, High effort. A from-scratch single-hart Rust kernel (Sv39 paging, preemptive processes and signals, in-memory VFS, epoll, virtio-net with a hand-written TCP/IP stack) running the unmodified riscv64 nginx 1.31.11 binary from the official nginx:alpine image. 233 API requests, 114.8M input tokens (97.3% cache hit) + 1.2M output, peak context 940K with 1 compaction, 132 QEMU boots; keep-alive, 8-way concurrency and a 2 MiB file download with matching MD5 all pass (30-way concurrency hits a libslirp hostfwd backlog limit, not a kernel bug).
 
 ### Claude Sonnet 5 — 2h 31min / $64
 
