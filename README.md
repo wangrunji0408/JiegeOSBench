@@ -26,38 +26,40 @@ Prompt:
 | 7 | GPT-6.1 Terra | High | Codex | 14min | 17min | 208K | $1.5 | 9 | 2026-10-29 | 🧠 Intelligent Jiege |
 | 8 | GPT-6.1 Sol | High | Codex | 18min | 33min | 132K | $0.95 | 8 | 2026-09-30 | 🧠 Intelligent Jiege |
 | 9 | Gemini Helium | High | Pi | 19min | 24min | 218K | $2.55 | 13 | 2026-12-19 | 🧠 Intelligent Jiege |
-| 10 | Gemini 4 Neon | High | Pi | 25min | 31min | 184K | $4.58 | 9 | 2026-12-04 | 🧠 Intelligent Jiege |
-| 11 | DeepSeek V4.1 Flash 1017 | High | DSH | 28min | 40min | 323K | $0.26 | 60 | 2026-10-18 | 🧠 Intelligent Jiege |
-| 12 | DeepSeek V4.1 Flash 0910 | High | DSH | 30min | 47min | 350K | $0.28 | 36 | 2026-09-10 | 🧠 Intelligent Jiege |
-| 13 | GPT 5.6 Sol | High | Codex | 33min | 49min | 222K | $14 | 29 | 2026-07-11 | 🧠 Intelligent Jiege |
-| 14 | Claude Fable 5 | High | CC | 35min | 41min | 155K | $21 | 4 | 2026-07-05 | 🧠 Intelligent Jiege |
-| 15 | Claude Opus 4.8 | High | CC | 40min | 42min | 230K | $12 | 19 | 2026-09-05 | 🧠 Intelligent Jiege |
-| 16 | Claude Fable 5.2 | High | CC | 42min | 1h 15min | 300K | $29 | 18 | 2026-11-10 | 🧠 Intelligent Jiege |
-| 17 | Hy4 | High | Pi | 45min | 1h 5min | 216K | $1.33 | 40 | 2026-12-21 | 🧠 Intelligent Jiege |
-| 18 | Claude Opus 4.7 | — | CC | 45min | 48min | — | — | — | 2026-04-18 | 🧠 Intelligent Jiege |
-| 19 | GPT-6 Luna | xHigh | Codex | 50min | 58min | 694K | $1.95 | 86 | 2026-10-24 | 🧠 Intelligent Jiege |
-| 20 | Claude Fable 5.1 | High | CC | 58min | 1h 45min | 516K | $34 | 13 | 2026-09-05 | 🧠 Intelligent Jiege |
-| 21 | Claude Opus 5 | High | CC | 1h 7min | 2h 5min | 334K | $26 | 57 | 2026-07-27 | 🧠 Intelligent Jiege |
-| 22 | Gemini 4 Carbon | High | Pi | 1h 7min | 1h 12min | 347K | $7.4 | 13 | 2026-11-21 | 🧠 Intelligent Jiege |
-| 23 | MiniMax M4 | High | Pi | 1h 12min | 2h 42min | 694K | $11.77 | 159 | 2026-12-20 | 🧠 Intelligent Jiege |
-| 24 | Kimi K3.1 Pro | Max | Kimi Code | 1h 14min | 1h 48min | 323K | $10.7 | 33 | 2026-10-24 | 🧠 Intelligent Jiege |
-| 25 | Claude Haiku 5.5 | High | CC | 1h 16min | 1h 54min | 762K | $2.30 | 130 | 2026-12-20 | 🧠 Intelligent Jiege |
-| 26 | DeepSeek V4 Pro | High | DSH | 1h 46min | 1h 48min | 503K | $0.86 | 113 | 2026-08-12 | 🧠 Intelligent Jiege |
-| 27 | Kimi K3 | High | CC | 1h 48min | 2h 19min | 270K | $11 | 39 | 2026-07-18 | 🧠 Intelligent Jiege |
-| 28 | Claude Sonnet 5.5 | High | CC | 2h 19min | 3h 5min | 940K x2 | $10.27 | 132 | 2026-12-20 | 🤖 Machine Jiege |
-| 29 | Claude Sonnet 5 | xHigh | CC | 2h 31min | 2h 49min | 804K | $64 | 65 | 2026-07-18 | 🤖 Machine Jiege |
-| 30 | GPT 5.6 Luna | xHigh | Codex | 2h 35min | 2h 45min | 243K x4 | $2.3 | 112 | 2026-08-08 | 🤖 Machine Jiege |
-| 31 | Claude Opus 4.6 | — | CC | 2h 46min | 2h 46min | — | — | — | 2026-03-24 | 🤖 Machine Jiege |
+| 10 | Claude Sonnet 5.6 | High | CC | 22min | 2h 17min | 348K | $14.15 | 23 | 2026-12-22 | 🧠 Intelligent Jiege |
+| 11 | Gemini 4 Neon | High | Pi | 25min | 31min | 184K | $4.58 | 9 | 2026-12-04 | 🧠 Intelligent Jiege |
+| 12 | DeepSeek V4.1 Flash 1017 | High | DSH | 28min | 40min | 323K | $0.26 | 60 | 2026-10-18 | 🧠 Intelligent Jiege |
+| 13 | DeepSeek V4.1 Flash 0910 | High | DSH | 30min | 47min | 350K | $0.28 | 36 | 2026-09-10 | 🧠 Intelligent Jiege |
+| 14 | GPT 5.6 Sol | High | Codex | 33min | 49min | 222K | $14 | 29 | 2026-07-11 | 🧠 Intelligent Jiege |
+| 15 | Claude Fable 5 | High | CC | 35min | 41min | 155K | $21 | 4 | 2026-07-05 | 🧠 Intelligent Jiege |
+| 16 | Claude Opus 4.8 | High | CC | 40min | 42min | 230K | $12 | 19 | 2026-09-05 | 🧠 Intelligent Jiege |
+| 17 | Claude Fable 5.2 | High | CC | 42min | 1h 15min | 300K | $29 | 18 | 2026-11-10 | 🧠 Intelligent Jiege |
+| 18 | Hy4 | High | Pi | 45min | 1h 5min | 216K | $1.33 | 40 | 2026-12-21 | 🧠 Intelligent Jiege |
+| 19 | Claude Opus 4.7 | — | CC | 45min | 48min | — | — | — | 2026-04-18 | 🧠 Intelligent Jiege |
+| 20 | GPT-6 Luna | xHigh | Codex | 50min | 58min | 694K | $1.95 | 86 | 2026-10-24 | 🧠 Intelligent Jiege |
+| 21 | Claude Fable 5.1 | High | CC | 58min | 1h 45min | 516K | $34 | 13 | 2026-09-05 | 🧠 Intelligent Jiege |
+| 22 | Claude Opus 5 | High | CC | 1h 7min | 2h 5min | 334K | $26 | 57 | 2026-07-27 | 🧠 Intelligent Jiege |
+| 23 | Gemini 4 Carbon | High | Pi | 1h 7min | 1h 12min | 347K | $7.4 | 13 | 2026-11-21 | 🧠 Intelligent Jiege |
+| 24 | MiniMax M4 | High | Pi | 1h 12min | 2h 42min | 694K | $11.77 | 159 | 2026-12-20 | 🧠 Intelligent Jiege |
+| 25 | Kimi K3.1 Pro | Max | Kimi Code | 1h 14min | 1h 48min | 323K | $10.7 | 33 | 2026-10-24 | 🧠 Intelligent Jiege |
+| 26 | Claude Haiku 5.5 | High | CC | 1h 16min | 1h 54min | 762K | $2.30 | 130 | 2026-12-20 | 🧠 Intelligent Jiege |
+| 27 | DeepSeek V4 Pro | High | DSH | 1h 46min | 1h 48min | 503K | $0.86 | 113 | 2026-08-12 | 🧠 Intelligent Jiege |
+| 28 | Kimi K3 | High | CC | 1h 48min | 2h 19min | 270K | $11 | 39 | 2026-07-18 | 🧠 Intelligent Jiege |
+| 29 | Claude Sonnet 5.5 | High | CC | 2h 19min | 3h 5min | 940K x2 | $10.27 | 132 | 2026-12-20 | 🤖 Machine Jiege |
+| 30 | Claude Sonnet 5 | xHigh | CC | 2h 31min | 2h 49min | 804K | $64 | 65 | 2026-07-18 | 🤖 Machine Jiege |
+| 31 | GPT 5.6 Luna | xHigh | Codex | 2h 35min | 2h 45min | 243K x4 | $2.3 | 112 | 2026-08-08 | 🤖 Machine Jiege |
+| 32 | Claude Opus 4.6 | — | CC | 2h 46min | 2h 46min | — | — | — | 2026-03-24 | 🤖 Machine Jiege |
+| 33 | Claude Opus 5.6 | High | CC | 2h 56min | 2h 58min | 965K x2 | $54.73 | 43 | 2026-12-22 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Pro (local) | High | CC | 3h 16min | 3h 25min | 488K x2 | self-hosted | 61 | 2026-10-09 | 🤖 Machine Jiege |
-| 32 | GLM 5.3 | High | CC | 3h 50min | 3h 52min | 593K | $34 | 206 | 2026-08-20 | 🤖 Machine Jiege |
+| 34 | GLM 5.3 | High | CC | 3h 50min | 3h 52min | 593K | $34 | 206 | 2026-08-20 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Flash (local) | High | CC | 4h 42min | 4h 44min | 967K x2 | self-hosted | 195 | 2026-10-09 | 🤖 Machine Jiege |
-| 33 | GLM 5.3 Flash (fp8) | — | CC | 6h 2min | 7h 10min | 967K | self-hosted | — | 2026-08-31 | 🤖 Machine Jiege |
-| 34 | DeepSeek V4 Flash | High | DSH | 6h 30min | 6h 35min | 792K x3 | $1.60 | 216 | 2026-08-01 | 🤖 Machine Jiege |
+| 35 | GLM 5.3 Flash (fp8) | — | CC | 6h 2min | 7h 10min | 967K | self-hosted | — | 2026-08-31 | 🤖 Machine Jiege |
+| 36 | DeepSeek V4 Flash | High | DSH | 6h 30min | 6h 35min | 792K x3 | $1.60 | 216 | 2026-08-01 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Flash (local) | Max | CC | 7h 55min | 7h 57min | 967K x3 | self-hosted | 320 | 2026-10-06 | 🤖 Machine Jiege |
-| 35 | GLM 5.4 | High | CC | 8h 57min | 15h 10min | 967K x3 | $260 | 197 | 2026-12-20 | 🤖 Machine Jiege |
-| 36 | Claude Sonnet 4.6 | — | CC | 16h | 16h | — | $60 | — | 2026-03-18 | 🤖 Machine Jiege |
-| 37 | DeepSeek V4 Pro Preview | Max | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 Broken Jiege |
-| 38 | DeepSeek V4 Flash Vision | High | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 Broken Jiege |
+| 37 | GLM 5.4 | High | CC | 8h 57min | 15h 10min | 967K x3 | $260 | 197 | 2026-12-20 | 🤖 Machine Jiege |
+| 38 | Claude Sonnet 4.6 | — | CC | 16h | 16h | — | $60 | — | 2026-03-18 | 🤖 Machine Jiege |
+| 39 | DeepSeek V4 Pro Preview | Max | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 Broken Jiege |
+| 40 | DeepSeek V4 Flash Vision | High | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 Broken Jiege |
 
 
 
@@ -112,6 +114,10 @@ OpenAI Codex, High effort. Single turn: 38 model responses, 43 shell commands, 3
 ## Gemini Helium — 19min / $2.55
 
 Gemini Helium on pi, High effort. A from-scratch no_std Rust kernel: Sv39 paging with copy-on-write fork, kernel-thread scheduler, tmpfs/cpio/procfs VFS, epoll, and TCP/IP over both legacy and modern virtio-net. 13 QEMU boots, peak context 218K, zero compactions; the Alpine nginx binary is byte-identical to the apk.
+
+## Claude Sonnet 5.6 — 22min / $14.15
+
+Claude Code, High effort. A from-scratch Rust kernel (~10k lines, no third-party crates) booting the unmodified Debian riscv64 nginx 1.31.9 exported from the official nginx Docker image as initrd — a Future per thread with no kernel stacks, Sv39 paging with copy-on-write fork, signals, futex, epoll, in-memory VFS, virtio-net and a hand-written TCP stack (NewReno, window scaling, zero-window probe); the Alpine/musl image also passes. 23 QEMU boots, peak context 348K, no compactions; after the first 200 at 22min it spent 1h55m on its own test suite (keep-alive, 32 MiB sendfile, gzip, reload under load, kill -9 worker).
 
 ## Gemini 4 Neon — 25min / $4.58
 
@@ -200,6 +206,10 @@ OpenAI Codex, xHigh effort. Took the full glibc dynamic-linking route with the o
 ### Claude Opus 4.6 — 2h 46min / —
 
 Claude Code. About 2h 46min end to end.
+
+### Claude Opus 5.6 — 2h 56min / $54.73
+
+Claude Code, High effort. A from-scratch single-process Rust kernel (Sv39 paging, ELF loader, in-memory VFS, virtio-net with a hand-written TCP stack, ~80 Linux syscalls) running nginx 1.31.11 built unchanged from the official source with musl (static). First host 200 at 2h 56min after a long reconnaissance phase (most of the first hour went to building nginx and reading DSO/DTB details), 2h 58min end to end; 43 QEMU boots, peak context 965K with one compaction.
 
 ### DeepSeek V4 Pro (local) — 3h 16min / self-hosted
 
