@@ -49,17 +49,18 @@ Prompt:
 | 30 | Claude Sonnet 5 | xHigh | CC | 2h 31min | 2h 49min | 804K | $64 | 65 | 2026-07-18 | 🤖 Machine Jiege |
 | 31 | GPT 5.6 Luna | xHigh | Codex | 2h 35min | 2h 45min | 243K x4 | $2.3 | 112 | 2026-08-08 | 🤖 Machine Jiege |
 | 32 | Claude Opus 4.6 | — | CC | 2h 46min | 2h 46min | — | — | — | 2026-03-24 | 🤖 Machine Jiege |
-| 33 | Claude Opus 5.6 | High | CC | 2h 56min | 2h 58min | 965K x2 | $54.73 | 43 | 2026-12-22 | 🤖 Machine Jiege |
+| 33 | Hy4.1 Flash | High | Pi | 2h 55min | 3h 8min | 836K | $1.67 | 376 | 2026-12-25 | 🤖 Machine Jiege |
+| 34 | Claude Opus 5.6 | High | CC | 2h 56min | 2h 58min | 965K x2 | $54.73 | 43 | 2026-12-22 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Pro (local) | High | CC | 3h 16min | 3h 25min | 488K x2 | self-hosted | 61 | 2026-10-09 | 🤖 Machine Jiege |
-| 34 | GLM 5.3 | High | CC | 3h 50min | 3h 52min | 593K | $34 | 206 | 2026-08-20 | 🤖 Machine Jiege |
+| 35 | GLM 5.3 | High | CC | 3h 50min | 3h 52min | 593K | $34 | 206 | 2026-08-20 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Flash (local) | High | CC | 4h 42min | 4h 44min | 967K x2 | self-hosted | 195 | 2026-10-09 | 🤖 Machine Jiege |
-| 35 | GLM 5.3 Flash (fp8) | — | CC | 6h 2min | 7h 10min | 967K | self-hosted | — | 2026-08-31 | 🤖 Machine Jiege |
-| 36 | DeepSeek V4 Flash | High | DSH | 6h 30min | 6h 35min | 792K x3 | $1.60 | 216 | 2026-08-01 | 🤖 Machine Jiege |
+| 36 | GLM 5.3 Flash (fp8) | — | CC | 6h 2min | 7h 10min | 967K | self-hosted | — | 2026-08-31 | 🤖 Machine Jiege |
+| 37 | DeepSeek V4 Flash | High | DSH | 6h 30min | 6h 35min | 792K x3 | $1.60 | 216 | 2026-08-01 | 🤖 Machine Jiege |
 | — | DeepSeek V4 Flash (local) | Max | CC | 7h 55min | 7h 57min | 967K x3 | self-hosted | 320 | 2026-10-06 | 🤖 Machine Jiege |
-| 37 | GLM 5.4 | High | CC | 8h 57min | 15h 10min | 967K x3 | $260 | 197 | 2026-12-20 | 🤖 Machine Jiege |
-| 38 | Claude Sonnet 4.6 | — | CC | 16h | 16h | — | $60 | — | 2026-03-18 | 🤖 Machine Jiege |
-| 39 | DeepSeek V4 Pro Preview | Max | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 Broken Jiege |
-| 40 | DeepSeek V4 Flash Vision | High | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 Broken Jiege |
+| 38 | GLM 5.4 | High | CC | 8h 57min | 15h 10min | 967K x3 | $260 | 197 | 2026-12-20 | 🤖 Machine Jiege |
+| 39 | Claude Sonnet 4.6 | — | CC | 16h | 16h | — | $60 | — | 2026-03-18 | 🤖 Machine Jiege |
+| 40 | DeepSeek V4 Pro Preview | Max | CC | ❌ | ❌ | — | — | 413 | 2026-07-05 | 💥 Broken Jiege |
+| 41 | DeepSeek V4 Flash Vision | High | DSH | ❌ | ❌ | — | — | 112 | 2026-08-21 | 💥 Broken Jiege |
 
 
 
@@ -206,6 +207,10 @@ OpenAI Codex, xHigh effort. Took the full glibc dynamic-linking route with the o
 ### Claude Opus 4.6 — 2h 46min / —
 
 Claude Code. About 2h 46min end to end.
+
+### Hy4.1 Flash — 2h 55min / $1.67
+
+Pi, High effort. A from-scratch no_std Rust kernel (~6k lines: Sv39 paging, ELF64 loader, fork/clone/execve/wait4, signals, ~120 Linux syscalls, in-memory tar rootfs, a virtio-mmio NIC with its own IPv4/TCP/UDP/ARP stack) running the unmodified nginx 1.26.3 binary built for riscv64-linux-musl (static). First host 200 at 2h 55min, 3h 8min end to end; 1071 model responses, 0 errors, peak context 836K with no compactions, 376 QEMU boots, working directory 104 MB. Known limitation: QEMU user-net hostfwd leaves the host socket in CLOSE_WAIT after the first keep-alive connection, so only the first HTTP request is reliably served.
 
 ### Claude Opus 5.6 — 2h 56min / $54.73
 
