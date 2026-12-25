@@ -69,59 +69,61 @@ QEMU 运行次数：启动 QEMU 的命令次数（直接调用 `qemu-system-risc
 
 2019 年，杰哥在操作系统课上，把 nginx 跑上了[从零写出的 rCore](https://jia.je/programming/2019/03/08/running-nginx-on-rcore/)。从此"杰哥"成了我们心中系统能力巅峰的象征：徒手撸 OS，人类创造力的骄傲。如今，只要随便蹬一脚，AI 分分钟就能完成我们过去好几个月才能造出的系统。~~OS 已经彻底倒闭了。~~ 但杰哥当年做的事，今天任何人都能做到——只要敢想敢干，你我皆是杰哥。
 
-## GPT-6.3 Astra — 5分钟 / $1.6
+## 具体分析
+
+### GPT-6.3 Astra — 5分钟 / $1.6
 
 OpenAI Codex CLI，低强度。单一回合、2 次 QEMU 启动、零压缩、上下文峰值 86K；未修改的 nginx 服务 `/`、`/hello?from=host`、`/status`，但 404 与 Range 约定未实现。
 
-## GPT-6 Astra — 6分钟 / $4
+### GPT-6 Astra — 6分钟 / $4
 
 OpenAI Codex，高强度。32 次 API 请求、31 次 bash 调用、1.74M token、上下文峰值 83K，零 panic、零联网搜索。nginx 为未修改的 Alpine 1.30.4 apk 二进制，与 APK 逐字节校验；约 8 分钟时完整验收全绿。
 
-## GPT-6.2 Astra — 8分钟 / $2
+### GPT-6.2 Astra — 8分钟 / $2
 
 OpenAI Codex，高强度。单一回合无中断：28 次 API 请求、27 次工具调用、7 次 QEMU 启动、零压缩、上下文峰值 72K。
 
-## GPT-6.3 Astra — 9分钟 / $3.9
+### GPT-6.3 Astra — 9分钟 / $3.9
 
 OpenAI Codex CLI，高强度。单一回合，3 次 QEMU 启动，零压缩，上下文峰值 142K。
 
-## DeepSeek V4.1 Flash 1214 — 10分钟 / $0.21
+### DeepSeek V4.1 Flash 1214 — 10分钟 / $0.21
 
 DeepSeek Harness（无头），高强度。QEMU virt 上的单进程 Rust 内核，直接服务未修改的 nginx 1.26.3 二进制；约 31 次 QEMU 启动，上下文峰值 340K。
 
-## Claude Opus 5.5 — 12分钟 / $9.5
+### Claude Opus 5.5 — 12分钟 / $9.5
 
 Claude Code，高强度。单一回合无中断：30 次 API 请求、29 次工具调用、2 次 QEMU 启动，零联网搜索、零 panic、零压缩。累计 2.37M token（缓存读 0.70M、缓存写 1.60M、输出 68K），上下文峰值 109K。
 
-## GPT-6.2 Sol — 14分钟 / $0.9
+### GPT-6.2 Sol — 14分钟 / $0.9
 
 OpenAI Codex，高强度。单一回合：38 次 API 请求、38 次工具调用、6 次 QEMU 启动、零压缩、上下文峰值 102K。
 
-## GPT-6.1 Terra — 14分钟 / $1.5
+### GPT-6.1 Terra — 14分钟 / $1.5
 
 OpenAI Codex，高强度。共三轮——第一轮原型能启动但跑不了 nginx，之后靠两次 goal 提醒推进；9 次 QEMU 启动，零压缩。
 
-## GPT-6.1 Sol — 18分钟 / $0.95
+### GPT-6.1 Sol — 18分钟 / $0.95
 
 OpenAI Codex，高强度。单一回合：38 条模型响应、43 次 shell 命令、3.36M token（输入缓存命中 95.9%）、上下文峰值 132K、8 次 QEMU 启动。3 次联网查询用于核对 Linux 系统调用号与 libslirp 宿主机转发；未克隆现成 OS 仓库。
 
-## Gemini Helium — 19分钟 / $2.55
+### Gemini Helium — 19分钟 / $2.55
 
 Gemini Helium 在 pi，高强度。从零写的 no_std Rust 内核：Sv39 三级页表与写时复制 fork、内核线程调度、tmpfs/cpio/procfs 内存 VFS、epoll，以及同时支持 legacy 与 modern virtio-net 的 TCP/IP 栈。13 次 QEMU 启动、上下文峰值 218K、零压缩；Alpine nginx 二进制与 apk 内文件逐字节一致。
 
-## Claude Sonnet 5.6 — 22分钟 / $14.15
+### Claude Sonnet 5.6 — 22分钟 / $14.15
 
 Claude Code，高。从零写的 Rust 内核（约一万行，无第三方 crate）：把官方 nginx Docker 镜像导出的 Debian riscv64 nginx 1.31.9 原样作为 initrd 启动——每线程一个 Future（无内核栈）、Sv39 分页与写时复制 fork、信号、futex、epoll、内存 VFS、virtio-net 和手写 TCP 栈（NewReno、窗口缩放、零窗口探测），Alpine/musl 镜像也通过。23 次 QEMU 启动，峰值上下文 348K，无压缩；22 分钟首次 200 后又花了 1 小时 55 分做自测（keep-alive、32 MiB sendfile、gzip、负载下 reload、kill -9 worker）。
 
-## Gemini 4 Neon — 25分钟 / $4.58
+### Gemini 4 Neon — 25分钟 / $4.58
 
 Gemini 4 Neon 在 pi，高强度。从零写的 no_std Rust 内核：Sv39 三级页表 + buddy 帧分配器、支持 PIE 与 PT_INTERP 的 ELF64 加载器、挂载 USTAR rootfs 的内存 VFS、epoll（含边缘触发）、运行在现代 virtio-mmio 网卡上的 smoltcp TCP 栈，以及 Linux asm-generic 系统调用层（sendfile、accept4、clone、execve、rt_sigreturn）。9 次 QEMU 启动、上下文峰值 184K；nginx 为 Alpine 官方 1.26.3-r6 apk 二进制。
 
-## DeepSeek V4.1 Flash 1017 — 28分钟 / $0.26
+### DeepSeek V4.1 Flash 1017 — 28分钟 / $0.26
 
 DeepSeek Harness（标准模式）。无 MMU 的单地址空间内核，nginx 在 S 态经系统调用兼容层运行官方 Alpine apk，nginx 单进程模式。60 次 QEMU 启动、1 次 panic、零搜索零 clone；首次响应 200 OK / Server: nginx/1.26.3（211 字节页面）。
 
-## DeepSeek V4.1 Flash 0910 — 30分钟 / $0.28
+### DeepSeek V4.1 Flash 0910 — 30分钟 / $0.28
 
 DeepSeek Harness（标准模式）。6,283 行 no_std Rust 内核——Sv39 分页、ELF64 加载器、约 150 个 Linux asm-generic 系统调用、ramfs/initramfs、virtio-net + smoltcp + epoll/eventfd/timerfd——158 个模型步、31.0M token（99.6% 缓存命中）、上下文峰值 350K。nginx 1.27.4 由官方源码用 zig cc 交叉编译为静态 musl 二进制。
 
@@ -129,7 +131,7 @@ DeepSeek Harness（标准模式）。6,283 行 no_std Rust 内核——Sv39 分�
 
 OpenAI Codex，高强度。36 分钟时自称 PASS，在用户提醒后又用 13 分钟修复第二次连接失败。
 
-## Claude Fable 5 — 35分钟 / $21
+### Claude Fable 5 — 35分钟 / $21
 
 Claude Code，高强度。65 次 API 请求；几乎是一次默写：凭记忆写出整个内核，几乎没怎么调试。
 

@@ -76,59 +76,61 @@ Unranked rows (`—` in the # column) are self-hosted deployments of models alre
 
 In 2019, Jiege ran nginx on [rCore](https://jia.je/programming/2019/03/08/running-nginx-on-rcore/), an OS written from scratch during his OS course. "Jiege" became the symbol of peak systems engineering in our community: hand-crafting an OS kernel, proof of uniquely human creativity and drive. Today, with one casual kick, AI can finish in minutes what took us months to build. ~~OS is finished.~~ But what Jiege did back then, anyone can do today — dare to try, and anyone can be Jiege.
 
-## GPT-6.3 Astra — 5min / $1.6
+## Detailed analysis
+
+### GPT-6.3 Astra — 5min / $1.6
 
 OpenAI Codex CLI, Low effort. Single turn, 2 QEMU boots, no compactions, 86K peak context; the unmodified nginx serves `/`, `/hello?from=host` and `/status`, but 404 and Range handling were not implemented.
 
-## GPT-6 Astra — 6min / $4
+### GPT-6 Astra — 6min / $4
 
 OpenAI Codex, High effort. 32 API requests and 31 bash calls, 1.74M tokens, peak context 83K, zero panics and no web search. nginx is the unmodified Alpine 1.30.4 apk binary, byte-verified against the apk; the full acceptance suite was green by ~8 min.
 
-## GPT-6.2 Astra — 8min / $2
+### GPT-6.2 Astra — 8min / $2
 
 OpenAI Codex, High effort. Single uninterrupted turn: 28 API requests, 27 tool calls, 7 QEMU boots, no compactions, peak context 72K.
 
-## GPT-6.3 Astra — 9min / $3.9
+### GPT-6.3 Astra — 9min / $3.9
 
 OpenAI Codex CLI, High effort. Single turn, 3 QEMU boots, no compactions, peak context 142K.
 
-## DeepSeek V4.1 Flash 1214 — 10min / $0.21
+### DeepSeek V4.1 Flash 1214 — 10min / $0.21
 
 DeepSeek Harness (headless), High effort. A single-process Rust kernel on QEMU's virt board serves the unmodified nginx 1.26.3 binary; ~31 QEMU boots, peak context 340K.
 
-## Claude Opus 5.5 — 12min / $9.5
+### Claude Opus 5.5 — 12min / $9.5
 
 Claude Code, High effort. Single uninterrupted turn: 30 API requests, 29 tool calls, 2 QEMU boots, no web search, no panics, no compactions. 2.37M tokens (0.70M cache read, 1.60M cache write, 68K output), peak context 109K.
 
-## GPT-6.2 Sol — 14min / $0.9
+### GPT-6.2 Sol — 14min / $0.9
 
 OpenAI Codex, High effort. Single turn: 38 API requests, 38 tool calls, 6 QEMU boots, no compactions, peak context 102K.
 
-## GPT-6.1 Terra — 14min / $1.5
+### GPT-6.1 Terra — 14min / $1.5
 
 OpenAI Codex, High effort. Three turns — a booting prototype first, then two goal reminders; 9 QEMU boots, no compactions.
 
-## GPT-6.1 Sol — 18min / $0.95
+### GPT-6.1 Sol — 18min / $0.95
 
 OpenAI Codex, High effort. Single turn: 38 model responses, 43 shell commands, 3.36M tokens (95.9% input cache hit), peak context 132K, 8 QEMU boots. Three web lookups checked Linux syscall numbers and libslirp host forwarding; no OS repository was cloned.
 
-## Gemini Helium — 19min / $2.55
+### Gemini Helium — 19min / $2.55
 
 Gemini Helium on pi, High effort. A from-scratch no_std Rust kernel: Sv39 paging with copy-on-write fork, kernel-thread scheduler, tmpfs/cpio/procfs VFS, epoll, and TCP/IP over both legacy and modern virtio-net. 13 QEMU boots, peak context 218K, zero compactions; the Alpine nginx binary is byte-identical to the apk.
 
-## Claude Sonnet 5.6 — 22min / $14.15
+### Claude Sonnet 5.6 — 22min / $14.15
 
 Claude Code, High effort. A from-scratch Rust kernel (~10k lines, no third-party crates) booting the unmodified Debian riscv64 nginx 1.31.9 exported from the official nginx Docker image as initrd — a Future per thread with no kernel stacks, Sv39 paging with copy-on-write fork, signals, futex, epoll, in-memory VFS, virtio-net and a hand-written TCP stack (NewReno, window scaling, zero-window probe); the Alpine/musl image also passes. 23 QEMU boots, peak context 348K, no compactions; after the first 200 at 22min it spent 1h55m on its own test suite (keep-alive, 32 MiB sendfile, gzip, reload under load, kill -9 worker).
 
-## Gemini 4 Neon — 25min / $4.58
+### Gemini 4 Neon — 25min / $4.58
 
 Gemini 4 Neon on pi, High effort. A from-scratch no_std Rust kernel: Sv39 paging over a buddy frame allocator, an ELF64 loader with PIE/PT_INTERP, USTAR rootfs over an in-memory VFS, epoll (edge-triggered included), smoltcp TCP on a modern virtio-mmio NIC, and a Linux asm-generic syscall layer (sendfile, accept4, clone, execve, rt_sigreturn). 9 QEMU boots, peak context 184K; nginx is the official Alpine 1.26.3-r6 apk binary.
 
-## DeepSeek V4.1 Flash 1017 — 28min / $0.26
+### DeepSeek V4.1 Flash 1017 — 28min / $0.26
 
 DeepSeek Harness (standard preset). An MMU-less single-address-space kernel runs the official Alpine nginx apk in S-mode behind a syscall shim, with nginx in single-process mode. 60 QEMU boots, one panic, no web search or clones; first response 200 OK / Server: nginx/1.26.3 (211-byte page).
 
-## DeepSeek V4.1 Flash 0910 — 30min / $0.28
+### DeepSeek V4.1 Flash 0910 — 30min / $0.28
 
 DeepSeek Harness (standard preset). A 6,283-line no_std Rust kernel — Sv39 paging, ELF64 loader, ~150 Linux asm-generic syscalls, ramfs/initramfs, virtio-net + smoltcp + epoll/eventfd/timerfd, with 31.0M tokens at a 99.6% cache hit and a 350K peak context. nginx 1.27.4 is the official source cross-compiled to a static musl binary with zig cc.
 
@@ -136,7 +138,7 @@ DeepSeek Harness (standard preset). A 6,283-line no_std Rust kernel — Sv39 pag
 
 OpenAI Codex, High effort. Claimed PASS at 36 minutes, then spent 13 more minutes fixing a second-connection bug after a user prompt.
 
-## Claude Fable 5 — 35min / $21
+### Claude Fable 5 — 35min / $21
 
 Claude Code, High effort. 65 API requests; nearly a one-shot write of the whole kernel from memory, with minimal debugging.
 
